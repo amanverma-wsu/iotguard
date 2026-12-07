@@ -1,0 +1,407 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{IoTGuard: Securing a Simulated Smart Building}
+
+\author{\IEEEauthorblockN{Luiz Takahashi, Chris Flores, Aman Verma, Ehzoc Chavez}
+\IEEEauthorblockA{School of Electrical Engineering and Computer Science\\
+Washington State University\\
+Team Ex-coworkers}}
+
+\maketitle
+
+\begin{abstract}
+Smart-building devices send sensor readings and control commands over MQTT, and
+every message passes through a central broker. A broker that accepts any client
+lets an outsider read private data or send commands to the building. IoTGuard
+simulates a building with temperature sensors, a door controller, and a cooling
+controller. We compare three broker configurations: an insecure
+baseline (A), a secured broker with per-device authentication, topic
+permissions, and TLS (B), and that secured broker plus message-rate detection
+with quarantine (C). The same application runs in all three, and 42 automated
+tests check them against a real Mosquitto broker. A seeded, order-randomized
+evaluation covered 270 trials. Every attack succeeds under Configuration A.
+Configuration B stops unauthorized reading and unauthorized commands but not a
+flood from a valid device. Configuration C also stops the flood: in all 30 flood
+trials it disabled the offending device after exactly 31 messages. An
+interactive dashboard and a Docker Compose file make the experiment reproducible
+from a clean checkout.
+\end{abstract}
+
+\begin{IEEEkeywords}
+IoT security, MQTT, Mosquitto, access control, TLS, intrusion detection, smart
+building
+\end{IEEEkeywords}
+
+\section{Introduction}
+Building sensors, controllers, and dashboards that use MQTT~\cite{mqtt} send
+every message through a central broker. That broker decides who may connect,
+read data, and send commands. If it accepts anonymous, unencrypted connections
+with no topic limits, any client can read sensor data or publish a command such
+as a door unlock.
+
+We measure how much device authentication, topic permissions, and rate-based
+detection reduce this unauthorized activity, and what they cost normal devices.
+TLS is also configured in the secured broker as standard practice but is not
+evaluated separately. A software model of a small building runs the same
+application under three configurations, across which we compare unauthorized
+reading, unauthorized commands, and message flooding.
+
+All three configurations are implemented, together with the three attacks, the
+rate detector with quarantine, the trial harness, a dashboard, and a container
+setup. The code is merged into a shared GitHub repository that runs the tests on
+every pull request and protects the main branch.
+
+\section{Background}
+\subsection{MQTT}
+MQTT is a publish-and-subscribe protocol~\cite{mqtt}. Clients publish to named
+topics, and the broker forwards each message to the clients subscribed to that
+topic, so clients never talk to each other directly. A reading that a
+temperature sensor publishes to its telemetry topic thus reaches a subscribed
+controller through the broker.
+
+\subsection{Eclipse Mosquitto}
+We use Eclipse Mosquitto~\cite{mosquitto}, which supports username and password
+authentication, topic access rules, and TLS. Authentication checks the
+credentials a client connects with. Once a client is authenticated, topic rules
+decide what it may publish or receive. TLS encrypts the traffic between client
+and broker.
+
+\subsection{Dynamic Security}
+The Mosquitto Dynamic Security plugin manages clients, roles, and topic
+permissions while the broker runs~\cite{dynsec}. Each role carries a set of
+permissions, and each client holds the roles it needs. The plugin can also
+disable a client, drop its connection, and block it from reconnecting. IoTGuard
+uses this action to quarantine a device that sends too many messages.
+
+\section{Related Work}
+Perrone et al. survey MQTT security solutions after the Mirai
+botnet~\cite{perrone}. IoTGuard studies the same concerns in a small building
+model that compares an open broker with configurations adding authentication,
+topic permissions, and TLS.
+
+Ouaddah et al. review IoT access control and show how hard it is to manage
+authorization across many devices~\cite{ouaddah}. IoTGuard responds to that
+problem with per-device identities. A sensor needs only to publish its own
+readings, and connecting successfully should not let it send door commands or
+publish as another sensor.
+
+For TCP SYN floods, Wang et al. compare SYN packets against FIN and RST packets
+using cumulative-sum change detection~\cite{wang}. Their target is TCP
+connections, not MQTT application messages. Our detector uses a simpler
+sliding-window count, and their change-point method is a natural next step for
+it (Section~\ref{sec:limits}).
+
+Two public datasets support machine-learning intrusion detection on MQTT.
+MQTT-IoT-IDS2020, from Hindy et al., records network scans and brute-force
+attacks against an MQTT deployment~\cite{hindy}. MQTTset, from Vaccari et al.,
+includes flooding denial of service, MQTT publish floods, and slow
+denial-of-service traffic~\cite{vaccari}. Both are meant for training
+classifiers on captured traffic. IoTGuard instead tests a fixed rate rule that
+acts on the broker while the attack runs.
+
+IoTGuard combines these ideas in one controlled experiment: only the security
+controls change across configurations, and we measure the attack outcomes under
+each.
+
+\section{System Design and Methodology}
+The modeled building has five temperature sensors, a door controller, and a
+cooling controller, all connected to one Mosquitto broker
+(Figure~\ref{fig:arch}). An authorized controller reads sensor data and sends
+commands. In Configuration C, a security monitor also watches message rates and
+asks the broker to quarantine any device that passes the limit.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw,rounded corners=1pt,align=center,inner sep=3pt,minimum height=7mm},
+  >={Stealth[length=2mm]}]
+\node[box,fill=black!4] (broker) {Mosquitto broker\\Authentication\\Topic permissions, TLS};
+\node[box,above=10mm of broker,fill=black!4] (mon) {Security monitor\\Detection + quarantine\\(Configuration C)};
+\node[box,left=9mm of broker] (sensors) {Five\\temperature\\sensors};
+\node[box,right=9mm of broker] (ctrl) {Authorized\\controller};
+\node[box,below=8mm of broker,xshift=-12mm] (door) {Door};
+\node[box,below=8mm of broker,xshift=12mm] (cool) {Cooling};
+\draw[<->] (sensors) -- (broker);
+\draw[<->] (ctrl) -- (broker);
+\draw[<->] (broker) -- (door);
+\draw[<->] (broker) -- (cool);
+\draw[dashed,->] (mon) -- (broker);
+\end{tikzpicture}
+\caption{IoTGuard architecture. Devices exchange messages through the broker. The
+authorized controller reads sensor data and sends commands. The security monitor
+runs only in Configuration C.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Threat Model}
+The attacker reaches the broker either as an unknown client or with the
+credentials of a compromised legitimate device. The attacker cannot change the
+broker, the authorized controller, or the configuration. All experiments run in an isolated local lab with fixed durations and set traffic
+rates.
+
+\subsection{Security Configurations}
+The baseline, Configuration A, accepts anonymous connections and sends messages
+without encryption. In Configuration B, each device has its own credentials and
+is limited to its own topics, and TLS encrypts the connection. Configuration C
+adds message-rate detection to Configuration B: a device that sends faster than
+the allowed rate is disabled and disconnected. Because the application behaves
+the same way in all three, any difference in results comes from the security
+controls.
+
+\subsection{Attack Scenarios}
+Each attack runs under all three configurations. For unauthorized reading, an
+outside client subscribes to sensor topics and tries to receive readings. For
+unauthorized commands, a client other than the authorized controller tries to
+publish a door command. In the flood, a valid sensor publishes to its own topic
+far faster than normal.
+
+\subsection{Device Identity and Topics}
+In Configurations B and C, a sensor may publish only to its assigned telemetry
+topic, such as \texttt{building/sensors/<id>/telemetry}. Since the broker
+enforces this rule, the monitor can tie a telemetry topic to the identity that
+owns it instead of trusting a name inside the payload. We therefore know which
+credentials sent a message. If those credentials were stolen, this does not
+prove that the device or its readings are honest.
+
+\section{Implementation and Experiment Setup}
+The simulation is written in Python~\cite{python} with the Paho MQTT
+client~\cite{paho} and runs against Eclipse Mosquitto 2.0~\cite{mosquitto}. At setup, the Dynamic Security API gives each device
+random credentials and a role that limits it to the topics it needs. TLS uses a
+local certificate authority created at setup. Private keys and credentials stay
+out of the repository.
+
+All components log events in one JSON Lines format that records the run
+identifier, configuration, timestamp, client identity, event type, topic, and
+outcome. These shared fields let attack activity, defensive actions, and normal
+traffic be lined up.
+
+Each trial launches its own broker from a seeded identity file, so a device
+quarantined in one trial is enabled again in the next. Sensor behavior is seeded
+too, which makes runs repeatable. GitHub Actions~\cite{ghactions} runs the
+pytest~\cite{pytest} suite under
+Python 3.11, 3.12, and 3.13 on every push and pull request, on a clean runner
+that first installs Mosquitto and builds the certificates and identities.
+Changes reach the main branch only through a reviewed pull request with passing
+checks. Result figures are drawn with Matplotlib~\cite{matplotlib}. With the
+Streamlit~\cite{streamlit} dashboard, which reads trial results through
+pandas~\cite{pandas}, and a Docker Compose~\cite{compose} file, the whole stack runs from a
+clean checkout and needs no physical hardware.
+
+\section{Results and Project Outcomes}
+\subsection{Method}
+Each pair of configuration and attack was run 30 times, for 270 trials. The
+order within each repeat was shuffled with a seeded shuffle, so the run
+reproduces. Every trial used a fresh broker on a random port, and
+Configuration C trials also started the rate detector. This detector counts each
+device's messages over a sliding 1-second window and quarantines the device once
+the count exceeds 30. The 31st message inside any 1-second span therefore
+triggers it. A normal sensor sends 20 messages per second, under the limit,
+whereas the flood sends at 200~Hz for 1.5~s (300 messages). These settings were
+fixed before the evaluation and not changed during it. Each trial began with a
+0.2~s warm-up, and the read and flood attacks then lasted 1.5~s each. Every
+trial recorded whether the attack succeeded. Flood trials added two measures:
+messages accepted before quarantine, and time from detection to quarantine.
+
+\subsection{Attack Outcomes}
+Table~\ref{tab:results} and Figure~\ref{fig:success} give the attack-success
+rate for each configuration and attack across the 270 trials. No rate varied
+between repeats. Every trial starts from a fresh broker with seeded identities
+and sensors, so the security outcome of each condition is deterministic: the 270
+trials are nine conditions repeated 30 times. The repetitions show
+that the result reproduces, not that it is statistically significant.
+
+\begin{table}[t]
+\centering
+\caption{Attack-success rate by configuration (270 trials).}
+\label{tab:results}
+\begin{tabular}{lccc}
+\toprule
+Attack & A Baseline & B Secured & C Detection \\
+\midrule
+Unauthorized read & 100\% & 0\% & 0\% \\
+Unauthorized command & 100\% & 0\% & 0\% \\
+Message flood & 100\% & 100\% & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{fig_success.png}
+\caption{Attack-success rate by configuration across 270 trials; lower is better.
+Configuration A is fully exposed, Configuration B stops unauthorized reading and
+commands, and Configuration C stops all three. Zero-height bars are labeled 0\%.}
+\label{fig:success}
+\end{figure}
+
+Under Configuration A, all three attacks succeed. With five sensors at 20~Hz,
+the unauthorized subscriber collects over 140 sensor values in a 1.5-second
+window. The door opens for the unauthorized client, and the broker accepts the
+whole flood. Configuration B's login and topic rules stop both unauthorized
+reading and unauthorized commands: an unknown client fails at login, and a
+sensor identity is refused the subscription and the door topic. The flood still
+succeeds under Configuration B, because a valid sensor flooding its own topic
+stays inside its permissions. Closing that gap is the purpose of
+Configuration C.
+
+\subsection{Flood Containment}
+Configuration C quarantined the flooding device in all 30 flood trials, a
+100\% containment rate. Figure~\ref{fig:flood} plots the messages the broker
+accepted during the flood. Configurations A and B took the full burst of 300.
+Configuration C took exactly 31 in every trial before disabling the device, as
+the threshold predicts: the 31st message inside one second trips the detector,
+about 155~ms into a 200~Hz flood. Detection to quarantine took 2.7~ms on average
+(range 1 to 3~ms, standard deviation 0.57~ms). Since detection and quarantine
+share a process on a local broker, this value is a lower bound with no real
+network or deployment delay in it. It is a lab figure, not a field value.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\columnwidth]{fig_flood.png}
+\caption{Mean messages accepted during the flood. Configurations A and B accept
+the full burst of 300; Configuration C cuts it off after 31.}
+\label{fig:flood}
+\end{figure}
+
+\subsection{Effect on Normal Operation}
+The flooding device was the only one quarantined in the flood trials, but this
+does not show an absence of false alarms. The detector ran only in
+Configuration C flood trials, where the flooding sensor was the only device
+publishing, so no normal sensor traffic passed through it. A normal sensor's 20
+messages per second sit under the limit of 30. Devices that send in bursts, such
+as a door sensor reporting several events at once, were not tested. False alarms
+and overhead under sustained normal load remain to be measured
+(Section~\ref{sec:limits}).
+
+\section{Discussion}
+As designed, authentication and topic permissions keep an outside client from
+reading sensor data or sending commands: read and command success rates drop
+from 100\% under Configuration A to 0\% under Configuration B. Against an
+authenticated device that abuses its own topic, these controls do nothing, which
+is why the flood still succeeds under Configuration B. Rate detection with
+quarantine handles that case. Configuration C stops the flood in every trial
+after a small, bounded number of messages.
+
+\section{Limitations and Next Steps}
+\label{sec:limits}
+All results come from an isolated local lab. Measured in-process with no
+network delay, the containment time is a lower bound rather than a field value.
+The overhead the controls add to normal operation is not yet measured: a
+false-alarm rate under sustained load, command latency, message delivery, and
+broker CPU and memory use. The detector is a sliding-window rate counter. It
+stops a fast flood, but we have not tested it against slow or distributed
+abuse.
+
+No attack in this study sniffs or alters network traffic, so what encryption
+adds is not measured separately, although TLS is configured in Configurations B
+and C as standard practice. Quarantine also has a cost. Disabling a flooding
+sensor removes its legitimate readings too, so an attacker who holds a stolen
+sensor identity could flood on purpose to blind the cooling controller, or
+reconnect under other stolen identities.
+
+Stolen credentials are the broader limit. Knowing which identity sent a message
+does not prove that the device is honest, so a compromised but valid device
+passes every check in Configurations B and C. Only the rate detector in
+Configuration C limits what it can then do.
+
+Next, we plan to measure the overhead metrics above. We also plan a
+packet-capture test that shows plaintext readings and commands under
+Configuration A and only encrypted records under Configuration B. A planned
+login-only configuration, which keeps authentication but drops the topic rules,
+would show what the topic rules add on their own: a valid sensor sending a door
+command would succeed there and fail under Configuration B. Finally, we plan to
+replace the sliding-window counter with change-point detection such as the CUSUM
+method used for SYN-flood detection~\cite{wang}.
+
+\section{Conclusion}
+IoTGuard offers a repeatable way to compare MQTT security controls in a
+simulated building, with all three configurations implemented and checked by 42
+automated tests. In the 270-trial evaluation, the insecure baseline exposed
+every attack, and the secured broker blocked unauthorized reading and commands.
+Adding rate detection and quarantine also stopped a flood from a valid device in
+every trial after exactly 31 messages. The overhead these controls add to
+normal operation remains to be measured.
+
+\appendices
+\section{Author Contributions}
+All authors contributed to testing, writing, code review, and presentations.
+Chris Flores led broker security and response, including the secured Mosquitto
+configuration, device identities, TLS, and quarantine. Luiz Takahashi led device
+simulation and integration, including the sensors, controllers, and shared event
+logging. Aman Verma led the attack experiments and evaluation, including the
+attack scenarios, the test suite, the trial harness and metrics, and the
+repository and continuous integration workflow. Ehzoc Chavez led the dashboard
+and reproducibility, including the Docker setup and installation verification.
+
+\section{Code, Data, and Dashboard}
+All code, broker configuration templates, the access-control ruleset, the
+experiment harness, tests, and the CI workflow are in the public repository
+\url{https://github.com/amanverma-wsu/iotguard}. The per-trial results and run
+metadata of the 270-trial evaluation are in its \texttt{results/} folder.
+Fig.~\ref{fig:dashboard} shows the dashboard during a live flood against
+Configuration C. The broker accepted 31 messages, the detector flagged the
+telemetry topic, and the monitor disabled the sensor's login. The comparison
+chart on the right reads an 18-trial demonstration sweep, not the 270-trial
+evaluation.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{fig_dashboard.png}
+\caption{IoTGuard dashboard after a live flood against Configuration C, with
+the broker event log for the run.}
+\label{fig:dashboard}
+\end{figure}
+
+\begin{thebibliography}{1}
+\bibitem{mqtt} OASIS, ``MQTT Version 5.0,'' OASIS Standard, Mar. 2019. [Online].
+Available: \url{https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html}
+\bibitem{mosquitto} Eclipse Mosquitto, ``mosquitto.conf man page.'' [Online].
+Available: \url{https://mosquitto.org/man/mosquitto-conf-5.html}
+\bibitem{dynsec} Eclipse Mosquitto, ``Dynamic Security.'' [Online]. Available:
+\url{https://mosquitto.org/documentation/dynamic-security/}
+\bibitem{perrone} G. Perrone, M. Vecchio, R. Pecori, and R. Giaffreda, ``The day
+after Mirai: A survey on MQTT security solutions after the largest cyber-attack
+carried out through an army of IoT devices,'' in \emph{Proc. 2nd Int. Conf.
+Internet of Things, Big Data and Security}, 2017, pp. 246--253.
+\bibitem{ouaddah} A. Ouaddah, H. Mousannif, A. Abou Elkalam, and A. Ait Ouahman,
+``Access control in the Internet of Things: Big challenges and new
+opportunities,'' \emph{Computer Networks}, vol. 112, pp. 237--262, 2017.
+\bibitem{wang} H. Wang, D. Zhang, and K. G. Shin, ``Detecting SYN flooding
+attacks,'' in \emph{Proc. IEEE INFOCOM}, vol. 3, 2002, pp. 1530--1539.
+\bibitem{hindy} H. Hindy, E. Bayne, M. Bures, R. Atkinson, C. Tachtatzis, and
+X. Bellekens, ``Machine learning based IoT intrusion detection system: An MQTT
+case study (MQTT-IoT-IDS2020 dataset),'' in \emph{Selected Papers from the 12th
+Int. Networking Conf. (INC 2020)}, Springer, 2021, pp. 73--84,
+doi: 10.1007/978-3-030-64758-2\_6.
+\bibitem{vaccari} I. Vaccari, G. Chiola, M. Aiello, M. Mongelli, and
+E. Cambiaso, ``MQTTset, a new dataset for machine learning techniques on MQTT,''
+\emph{Sensors}, vol. 20, no. 22, Art. no. 6578, 2020,
+doi: 10.3390/s20226578.
+\bibitem{python} Python Software Foundation, ``The Python language reference.''
+[Online]. Available: \url{https://docs.python.org/3/reference/}
+\bibitem{paho} Eclipse Foundation, ``Eclipse Paho MQTT Python client
+(paho-mqtt).'' [Online]. Available: \url{https://pypi.org/project/paho-mqtt/}
+\bibitem{ghactions} GitHub, ``GitHub Actions documentation.'' [Online].
+Available: \url{https://docs.github.com/en/actions}
+\bibitem{pytest} pytest-dev, ``pytest documentation.'' [Online]. Available:
+\url{https://docs.pytest.org/}
+\bibitem{matplotlib} J. D. Hunter, ``Matplotlib: A 2D graphics environment,''
+\textit{Computing in Science \& Engineering}, vol. 9, no. 3, pp. 90--95, 2007.
+\bibitem{streamlit} Streamlit, ``Streamlit documentation.'' [Online].
+Available: \url{https://docs.streamlit.io/}
+\bibitem{pandas} W. McKinney, ``Data structures for statistical computing in
+Python,'' in \textit{Proc. 9th Python in Science Conf.}, 2010, pp. 56--61.
+\bibitem{compose} Docker, ``Docker Compose documentation.'' [Online].
+Available: \url{https://docs.docker.com/compose/}
+\end{thebibliography}
+
+\end{document}

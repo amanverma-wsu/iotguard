@@ -1,0 +1,9 @@
+{
+  "run_id": "run-1e7d63",
+  "seed": 1,
+  "started": 1794616096.9574149,
+  "finished": 1794616502.739518,
+  "n_trials": 270,
+  "python": "3.10.18",
+  "platform": "macOS-26.6.2-arm64-arm-64bit"
+}
