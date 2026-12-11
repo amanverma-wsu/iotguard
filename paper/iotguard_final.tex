@@ -49,7 +49,8 @@ with no topic limits, any client can read sensor data or publish a command such
 as a door unlock.
 
 We measure how much device authentication, topic permissions, and rate-based
-detection reduce this unauthorized activity, and what they cost normal devices.
+detection reduce this unauthorized activity, and we note what remains to be
+measured about their cost to normal devices.
 TLS is also configured in the secured broker as standard practice but is not
 evaluated separately. A software model of a small building runs the same
 application under three configurations, across which we compare unauthorized
@@ -201,7 +202,7 @@ clean checkout and needs no physical hardware.
 Each pair of configuration and attack was run 30 times, for 270 trials. The
 order within each repeat was shuffled with a seeded shuffle, so the run
 reproduces. Every trial used a fresh broker on a random port, and
-Configuration C trials also started the rate detector. This detector counts each
+Configuration C flood trials also started the rate detector. This detector counts each
 device's messages over a sliding 1-second window and quarantines the device once
 the count exceeds 30. The 31st message inside any 1-second span therefore
 triggers it. A normal sensor sends 20 messages per second, under the limit,
@@ -260,7 +261,8 @@ accepted during the flood. Configurations A and B took the full burst of 300.
 Configuration C took exactly 31 in every trial before disabling the device, as
 the threshold predicts: the 31st message inside one second trips the detector,
 about 155~ms into a 200~Hz flood. Detection to quarantine took 2.7~ms on average
-(range 1 to 3~ms, standard deviation 0.57~ms). Since detection and quarantine
+(range 1 to 3~ms, standard deviation 0.57~ms; each trial's value was recorded
+to the nearest millisecond). Since detection and quarantine
 share a process on a local broker, this value is a lower bound with no real
 network or deployment delay in it. It is a lab figure, not a field value.
 
@@ -349,15 +351,13 @@ experiment harness, tests, and the CI workflow are in the public repository
 metadata of the 270-trial evaluation are in its \texttt{results/} folder.
 Fig.~\ref{fig:dashboard} shows the dashboard during a live flood against
 Configuration C. The broker accepted 31 messages, the detector flagged the
-telemetry topic, and the monitor disabled the sensor's login. The comparison
-chart on the right reads an 18-trial demonstration sweep, not the 270-trial
-evaluation.
+telemetry topic, and the monitor disabled the sensor's login.
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=\columnwidth]{fig_dashboard.png}
-\caption{IoTGuard dashboard after a live flood against Configuration C, with
-the broker event log for the run.}
+\caption{Live-attack panel of the IoTGuard dashboard after a flood against
+Configuration C, with the broker event log for the run.}
 \label{fig:dashboard}
 \end{figure}
 
