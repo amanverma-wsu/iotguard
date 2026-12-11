@@ -1,0 +1,271 @@
+run_id,config,scenario,repeat,seed,connected,attack_success,detail,ts
+run-1e7d63,B,flood,0,1,True,True,accepted=300 quarantined=False,1794616098.527283
+run-1e7d63,C,unauthorized_read,0,1,False,False,readings=0,1794616098.843441
+run-1e7d63,C,unauthorized_command,0,1,False,False,door_changed=False,1794616099.365154
+run-1e7d63,B,unauthorized_command,0,1,False,False,door_changed=False,1794616100.893315
+run-1e7d63,B,unauthorized_read,0,1,False,False,readings=0,1794616101.204723
+run-1e7d63,A,unauthorized_read,0,1,True,True,readings=142,1794616103.004344
+run-1e7d63,C,flood,0,1,True,False,accepted=31 quarantined=True containment_ms=3,1794616105.477171
+run-1e7d63,A,unauthorized_command,0,1,True,True,door_changed=True,1794616105.985492
+run-1e7d63,A,flood,0,1,True,True,accepted=300 quarantined=False,1794616107.5533261
+run-1e7d63,C,unauthorized_command,1,2,False,False,door_changed=False,1794616108.097945
+run-1e7d63,B,flood,1,2,True,True,accepted=300 quarantined=False,1794616109.677213
+run-1e7d63,A,flood,1,2,True,True,accepted=300 quarantined=False,1794616111.245665
+run-1e7d63,B,unauthorized_command,1,2,False,False,door_changed=False,1794616111.791081
+run-1e7d63,C,unauthorized_read,1,2,False,False,readings=0,1794616112.128618
+run-1e7d63,A,unauthorized_read,1,2,True,True,readings=141,1794616113.9250472
+run-1e7d63,C,flood,1,2,True,False,accepted=31 quarantined=True containment_ms=3,1794616116.391211
+run-1e7d63,A,unauthorized_command,1,2,True,True,door_changed=True,1794616116.896953
+run-1e7d63,B,unauthorized_read,1,2,False,False,readings=0,1794616117.2301672
+run-1e7d63,A,flood,2,3,True,True,accepted=300 quarantined=False,1794616118.800019
+run-1e7d63,B,unauthorized_read,2,3,False,False,readings=0,1794616119.133688
+run-1e7d63,C,unauthorized_read,2,3,False,False,readings=0,1794616119.461938
+run-1e7d63,A,unauthorized_read,2,3,True,True,readings=141,1794616121.2658932
+run-1e7d63,C,flood,2,3,True,False,accepted=31 quarantined=True containment_ms=3,1794616123.7339158
+run-1e7d63,A,unauthorized_command,2,3,True,True,door_changed=True,1794616124.2451289
+run-1e7d63,B,flood,2,3,True,True,accepted=300 quarantined=False,1794616125.831241
+run-1e7d63,B,unauthorized_command,2,3,False,False,door_changed=False,1794616126.376425
+run-1e7d63,C,unauthorized_command,2,3,False,False,door_changed=False,1794616126.915773
+run-1e7d63,A,unauthorized_command,3,4,True,True,door_changed=True,1794616127.4267552
+run-1e7d63,C,unauthorized_read,3,4,False,False,readings=0,1794616127.764082
+run-1e7d63,A,flood,3,4,True,True,accepted=300 quarantined=False,1794616129.334295
+run-1e7d63,B,unauthorized_read,3,4,False,False,readings=0,1794616129.672212
+run-1e7d63,C,unauthorized_command,3,4,False,False,door_changed=False,1794616130.225201
+run-1e7d63,B,unauthorized_command,3,4,False,False,door_changed=False,1794616130.7778392
+run-1e7d63,B,flood,3,4,True,True,accepted=300 quarantined=False,1794616132.362761
+run-1e7d63,C,flood,3,4,True,False,accepted=31 quarantined=True containment_ms=3,1794616134.8379362
+run-1e7d63,A,unauthorized_read,3,4,True,True,readings=141,1794616136.648774
+run-1e7d63,B,flood,4,5,True,True,accepted=300 quarantined=False,1794616138.22442
+run-1e7d63,C,unauthorized_command,4,5,False,False,door_changed=False,1794616138.768847
+run-1e7d63,A,flood,4,5,True,True,accepted=300 quarantined=False,1794616140.337295
+run-1e7d63,C,flood,4,5,True,False,accepted=31 quarantined=True containment_ms=3,1794616142.8091578
+run-1e7d63,B,unauthorized_read,4,5,False,False,readings=0,1794616143.150972
+run-1e7d63,A,unauthorized_command,4,5,True,True,door_changed=True,1794616143.662206
+run-1e7d63,B,unauthorized_command,4,5,False,False,door_changed=False,1794616144.229784
+run-1e7d63,A,unauthorized_read,4,5,True,True,readings=142,1794616146.029042
+run-1e7d63,C,unauthorized_read,4,5,False,False,readings=0,1794616146.366066
+run-1e7d63,B,unauthorized_command,5,6,False,False,door_changed=False,1794616146.916213
+run-1e7d63,C,unauthorized_read,5,6,False,False,readings=0,1794616147.253537
+run-1e7d63,A,unauthorized_read,5,6,True,True,readings=140,1794616149.059384
+run-1e7d63,A,flood,5,6,True,True,accepted=300 quarantined=False,1794616150.6335208
+run-1e7d63,C,unauthorized_command,5,6,False,False,door_changed=False,1794616151.180628
+run-1e7d63,A,unauthorized_command,5,6,True,True,door_changed=True,1794616151.69382
+run-1e7d63,C,flood,5,6,True,False,accepted=31 quarantined=True containment_ms=3,1794616154.164651
+run-1e7d63,B,unauthorized_read,5,6,False,False,readings=0,1794616154.502342
+run-1e7d63,B,flood,5,6,True,True,accepted=300 quarantined=False,1794616156.082288
+run-1e7d63,B,unauthorized_read,6,7,False,False,readings=0,1794616156.4205031
+run-1e7d63,C,unauthorized_read,6,7,False,False,readings=0,1794616156.753453
+run-1e7d63,B,unauthorized_command,6,7,False,False,door_changed=False,1794616157.302855
+run-1e7d63,A,unauthorized_read,6,7,True,True,readings=141,1794616159.104131
+run-1e7d63,A,flood,6,7,True,True,accepted=300 quarantined=False,1794616160.6751292
+run-1e7d63,B,flood,6,7,True,True,accepted=300 quarantined=False,1794616162.2508779
+run-1e7d63,C,unauthorized_command,6,7,False,False,door_changed=False,1794616162.8026712
+run-1e7d63,A,unauthorized_command,6,7,True,True,door_changed=True,1794616163.2966678
+run-1e7d63,C,flood,6,7,True,False,accepted=31 quarantined=True containment_ms=2,1794616165.750299
+run-1e7d63,A,unauthorized_read,7,8,True,True,readings=143,1794616167.549564
+run-1e7d63,B,unauthorized_read,7,8,False,False,readings=0,1794616167.893641
+run-1e7d63,C,unauthorized_command,7,8,False,False,door_changed=False,1794616168.452277
+run-1e7d63,A,flood,7,8,True,True,accepted=300 quarantined=False,1794616170.024838
+run-1e7d63,A,unauthorized_command,7,8,True,True,door_changed=True,1794616170.53352
+run-1e7d63,B,flood,7,8,True,True,accepted=300 quarantined=False,1794616172.117981
+run-1e7d63,B,unauthorized_command,7,8,False,False,door_changed=False,1794616172.663147
+run-1e7d63,C,unauthorized_read,7,8,False,False,readings=0,1794616172.995714
+run-1e7d63,C,flood,7,8,True,False,accepted=31 quarantined=True containment_ms=3,1794616175.4659698
+run-1e7d63,B,flood,8,9,True,True,accepted=300 quarantined=False,1794616177.0469701
+run-1e7d63,C,unauthorized_command,8,9,False,False,door_changed=False,1794616177.60253
+run-1e7d63,A,flood,8,9,True,True,accepted=300 quarantined=False,1794616179.172162
+run-1e7d63,A,unauthorized_command,8,9,True,True,door_changed=True,1794616179.6749172
+run-1e7d63,B,unauthorized_read,8,9,False,False,readings=0,1794616180.005249
+run-1e7d63,A,unauthorized_read,8,9,True,True,readings=141,1794616181.8028831
+run-1e7d63,B,unauthorized_command,8,9,False,False,door_changed=False,1794616182.353
+run-1e7d63,C,unauthorized_read,8,9,False,False,readings=0,1794616182.686548
+run-1e7d63,C,flood,8,9,True,False,accepted=31 quarantined=True containment_ms=3,1794616185.159552
+run-1e7d63,B,flood,9,10,True,True,accepted=300 quarantined=False,1794616186.7365088
+run-1e7d63,B,unauthorized_read,9,10,False,False,readings=0,1794616187.071648
+run-1e7d63,A,unauthorized_command,9,10,True,True,door_changed=True,1794616187.581281
+run-1e7d63,A,unauthorized_read,9,10,True,True,readings=139,1794616189.391181
+run-1e7d63,C,flood,9,10,True,False,accepted=31 quarantined=True containment_ms=2,1794616191.862147
+run-1e7d63,B,unauthorized_command,9,10,False,False,door_changed=False,1794616192.4099698
+run-1e7d63,C,unauthorized_command,9,10,False,False,door_changed=False,1794616192.953161
+run-1e7d63,A,flood,9,10,True,True,accepted=300 quarantined=False,1794616194.525128
+run-1e7d63,C,unauthorized_read,9,10,False,False,readings=0,1794616194.866754
+run-1e7d63,C,unauthorized_command,10,11,False,False,door_changed=False,1794616195.418209
+run-1e7d63,A,unauthorized_command,10,11,True,True,door_changed=True,1794616195.9258728
+run-1e7d63,B,unauthorized_command,10,11,False,False,door_changed=False,1794616196.477587
+run-1e7d63,B,flood,10,11,True,True,accepted=300 quarantined=False,1794616198.0613341
+run-1e7d63,A,unauthorized_read,10,11,True,True,readings=140,1794616199.867316
+run-1e7d63,B,unauthorized_read,10,11,False,False,readings=0,1794616200.2023199
+run-1e7d63,C,flood,10,11,True,False,accepted=31 quarantined=True containment_ms=3,1794616202.672141
+run-1e7d63,C,unauthorized_read,10,11,False,False,readings=0,1794616204.0112529
+run-1e7d63,A,flood,10,11,True,True,accepted=300 quarantined=False,1794616205.58543
+run-1e7d63,B,flood,11,12,True,True,accepted=300 quarantined=False,1794616207.16868
+run-1e7d63,C,unauthorized_command,11,12,False,False,door_changed=False,1794616207.72099
+run-1e7d63,B,unauthorized_read,11,12,False,False,readings=0,1794616208.061314
+run-1e7d63,A,unauthorized_read,11,12,True,True,readings=139,1794616209.862658
+run-1e7d63,C,flood,11,12,True,False,accepted=31 quarantined=True containment_ms=3,1794616212.332982
+run-1e7d63,B,unauthorized_command,11,12,False,False,door_changed=False,1794616212.8826492
+run-1e7d63,A,unauthorized_command,11,12,True,True,door_changed=True,1794616213.391029
+run-1e7d63,A,flood,11,12,True,True,accepted=300 quarantined=False,1794616214.963191
+run-1e7d63,C,unauthorized_read,11,12,False,False,readings=0,1794616215.2977731
+run-1e7d63,C,unauthorized_command,12,13,False,False,door_changed=False,1794616215.847245
+run-1e7d63,A,unauthorized_read,12,13,True,True,readings=141,1794616217.650581
+run-1e7d63,A,unauthorized_command,12,13,True,True,door_changed=True,1794616218.158725
+run-1e7d63,B,unauthorized_read,12,13,False,False,readings=0,1794616218.5006552
+run-1e7d63,A,flood,12,13,True,True,accepted=300 quarantined=False,1794616220.068671
+run-1e7d63,B,unauthorized_command,12,13,False,False,door_changed=False,1794616220.614601
+run-1e7d63,C,flood,12,13,True,False,accepted=31 quarantined=True containment_ms=3,1794616223.08303
+run-1e7d63,B,flood,12,13,True,True,accepted=300 quarantined=False,1794616224.663929
+run-1e7d63,C,unauthorized_read,12,13,False,False,readings=0,1794616224.999093
+run-1e7d63,C,unauthorized_command,13,14,False,False,door_changed=False,1794616225.540168
+run-1e7d63,B,flood,13,14,True,True,accepted=300 quarantined=False,1794616227.1212249
+run-1e7d63,A,unauthorized_read,13,14,True,True,readings=142,1794616228.925648
+run-1e7d63,B,unauthorized_read,13,14,False,False,readings=0,1794616229.263922
+run-1e7d63,A,unauthorized_command,13,14,True,True,door_changed=True,1794616229.7755609
+run-1e7d63,C,flood,13,14,True,False,accepted=31 quarantined=True containment_ms=3,1794616232.249127
+run-1e7d63,B,unauthorized_command,13,14,False,False,door_changed=False,1794616232.800429
+run-1e7d63,A,flood,13,14,True,True,accepted=300 quarantined=False,1794616234.368258
+run-1e7d63,C,unauthorized_read,13,14,False,False,readings=0,1794616235.708079
+run-1e7d63,A,unauthorized_read,14,15,True,True,readings=141,1794616237.507187
+run-1e7d63,C,unauthorized_read,14,15,False,False,readings=0,1794616237.841932
+run-1e7d63,A,unauthorized_command,14,15,True,True,door_changed=True,1794616238.3514051
+run-1e7d63,A,flood,14,15,True,True,accepted=300 quarantined=False,1794616239.922139
+run-1e7d63,C,flood,14,15,True,False,accepted=31 quarantined=True containment_ms=3,1794616242.393784
+run-1e7d63,C,unauthorized_command,14,15,False,False,door_changed=False,1794616242.9456131
+run-1e7d63,B,unauthorized_command,14,15,False,False,door_changed=False,1794616243.4947488
+run-1e7d63,B,unauthorized_read,14,15,False,False,readings=0,1794616243.836297
+run-1e7d63,B,flood,14,15,True,True,accepted=300 quarantined=False,1794616245.42137
+run-1e7d63,C,unauthorized_read,15,16,False,False,readings=0,1794616245.756315
+run-1e7d63,C,unauthorized_command,15,16,False,False,door_changed=False,1794616246.308296
+run-1e7d63,A,flood,15,16,True,True,accepted=300 quarantined=False,1794616247.88138
+run-1e7d63,A,unauthorized_command,15,16,True,True,door_changed=True,1794616248.3953621
+run-1e7d63,C,flood,15,16,True,False,accepted=31 quarantined=True containment_ms=3,1794616250.868345
+run-1e7d63,B,unauthorized_command,15,16,False,False,door_changed=False,1794616251.414227
+run-1e7d63,B,unauthorized_read,15,16,False,False,readings=0,1794616251.748131
+run-1e7d63,B,flood,15,16,True,True,accepted=300 quarantined=False,1794616253.330884
+run-1e7d63,A,unauthorized_read,15,16,True,True,readings=142,1794616255.134887
+run-1e7d63,A,unauthorized_command,16,17,True,True,door_changed=True,1794616255.6378481
+run-1e7d63,B,unauthorized_read,16,17,False,False,readings=0,1794616255.97038
+run-1e7d63,B,flood,16,17,True,True,accepted=300 quarantined=False,1794616257.5535
+run-1e7d63,C,unauthorized_command,16,17,False,False,door_changed=False,1794616258.100916
+run-1e7d63,B,unauthorized_command,16,17,False,False,door_changed=False,1794616258.6500769
+run-1e7d63,A,unauthorized_read,16,17,True,True,readings=142,1794616260.454459
+run-1e7d63,C,unauthorized_read,16,17,False,False,readings=0,1794616260.790335
+run-1e7d63,A,flood,16,17,True,True,accepted=300 quarantined=False,1794616262.3580549
+run-1e7d63,C,flood,16,17,True,False,accepted=31 quarantined=True containment_ms=3,1794616264.817586
+run-1e7d63,B,unauthorized_command,17,18,False,False,door_changed=False,1794616265.367491
+run-1e7d63,B,flood,17,18,True,True,accepted=300 quarantined=False,1794616266.948534
+run-1e7d63,C,unauthorized_read,17,18,False,False,readings=0,1794616267.274107
+run-1e7d63,C,flood,17,18,True,False,accepted=31 quarantined=True containment_ms=3,1794616269.7450721
+run-1e7d63,A,flood,17,18,True,True,accepted=300 quarantined=False,1794616271.317924
+run-1e7d63,C,unauthorized_command,17,18,False,False,door_changed=False,1794616271.862487
+run-1e7d63,B,unauthorized_read,17,18,False,False,readings=0,1794616272.191082
+run-1e7d63,A,unauthorized_read,17,18,True,True,readings=142,1794616273.991217
+run-1e7d63,A,unauthorized_command,17,18,True,True,door_changed=True,1794616274.500265
+run-1e7d63,C,unauthorized_read,18,19,False,False,readings=0,1794616274.8273332
+run-1e7d63,C,unauthorized_command,18,19,False,False,door_changed=False,1794616275.381088
+run-1e7d63,B,unauthorized_read,18,19,False,False,readings=0,1794616275.713691
+run-1e7d63,B,unauthorized_command,18,19,False,False,door_changed=False,1794616276.268066
+run-1e7d63,A,unauthorized_command,18,19,True,True,door_changed=True,1794616276.778024
+run-1e7d63,A,unauthorized_read,18,19,True,True,readings=139,1794616278.581523
+run-1e7d63,C,flood,18,19,True,False,accepted=31 quarantined=True containment_ms=3,1794616281.051452
+run-1e7d63,B,flood,18,19,True,True,accepted=300 quarantined=False,1794616282.634932
+run-1e7d63,A,flood,18,19,True,True,accepted=300 quarantined=False,1794616284.209452
+run-1e7d63,C,unauthorized_command,19,20,False,False,door_changed=False,1794616284.761488
+run-1e7d63,A,unauthorized_read,19,20,True,True,readings=140,1794616286.559276
+run-1e7d63,A,unauthorized_command,19,20,True,True,door_changed=True,1794616287.068088
+run-1e7d63,C,unauthorized_read,19,20,False,False,readings=0,1794616287.4008079
+run-1e7d63,A,flood,19,20,True,True,accepted=300 quarantined=False,1794616288.969743
+run-1e7d63,B,flood,19,20,True,True,accepted=300 quarantined=False,1794616290.554819
+run-1e7d63,B,unauthorized_read,19,20,False,False,readings=0,1794616290.888298
+run-1e7d63,C,flood,19,20,True,False,accepted=31 quarantined=True containment_ms=3,1794616293.3594098
+run-1e7d63,B,unauthorized_command,19,20,False,False,door_changed=False,1794616293.906464
+run-1e7d63,B,flood,20,21,True,True,accepted=300 quarantined=False,1794616295.48829
+run-1e7d63,C,flood,20,21,True,False,accepted=31 quarantined=True containment_ms=3,1794616297.964352
+run-1e7d63,C,unauthorized_command,20,21,False,False,door_changed=False,1794616298.5180118
+run-1e7d63,A,unauthorized_command,20,21,True,True,door_changed=True,1794616299.0274801
+run-1e7d63,C,unauthorized_read,20,21,False,False,readings=0,1794616299.368823
+run-1e7d63,A,flood,20,21,True,True,accepted=300 quarantined=False,1794616300.936316
+run-1e7d63,B,unauthorized_read,20,21,False,False,readings=0,1794616301.270742
+run-1e7d63,B,unauthorized_command,20,21,False,False,door_changed=False,1794616301.817905
+run-1e7d63,A,unauthorized_read,20,21,True,True,readings=139,1794616303.6211898
+run-1e7d63,A,flood,21,22,True,True,accepted=300 quarantined=False,1794616305.191774
+run-1e7d63,B,flood,21,22,True,True,accepted=300 quarantined=False,1794616306.777666
+run-1e7d63,C,unauthorized_read,21,22,False,False,readings=0,1794616307.1141188
+run-1e7d63,A,unauthorized_command,21,22,True,True,door_changed=True,1794616307.6204538
+run-1e7d63,A,unauthorized_read,21,22,True,True,readings=141,1794616309.4262998
+run-1e7d63,C,unauthorized_command,21,22,False,False,door_changed=False,1794616309.976557
+run-1e7d63,C,flood,21,22,True,False,accepted=31 quarantined=True containment_ms=3,1794616312.4469068
+run-1e7d63,B,unauthorized_read,21,22,False,False,readings=0,1794616312.7813299
+run-1e7d63,B,unauthorized_command,21,22,False,False,door_changed=False,1794616314.324234
+run-1e7d63,C,unauthorized_read,22,23,False,False,readings=0,1794616314.658368
+run-1e7d63,C,unauthorized_command,22,23,False,False,door_changed=False,1794616315.207805
+run-1e7d63,C,flood,22,23,True,False,accepted=31 quarantined=True containment_ms=3,1794616317.677707
+run-1e7d63,B,unauthorized_command,22,23,False,False,door_changed=False,1794616318.2352462
+run-1e7d63,B,unauthorized_read,22,23,False,False,readings=0,1794616318.570666
+run-1e7d63,A,unauthorized_command,22,23,True,True,door_changed=True,1794616319.0767848
+run-1e7d63,B,flood,22,23,True,True,accepted=300 quarantined=False,1794616320.658124
+run-1e7d63,A,unauthorized_read,22,23,True,True,readings=136,1794616323.011508
+run-1e7d63,A,flood,22,23,True,True,accepted=300 quarantined=False,1794616324.617163
+run-1e7d63,B,flood,23,24,True,True,accepted=300 quarantined=False,1794616326.199052
+run-1e7d63,C,unauthorized_read,23,24,False,False,readings=0,1794616326.5604858
+run-1e7d63,A,flood,23,24,True,True,accepted=293 quarantined=False,1794616328.134437
+run-1e7d63,B,unauthorized_read,23,24,False,False,readings=0,1794616328.479828
+run-1e7d63,A,unauthorized_read,23,24,True,True,readings=134,1794616330.2849631
+run-1e7d63,B,unauthorized_command,23,24,False,False,door_changed=False,1794616330.83933
+run-1e7d63,A,unauthorized_command,23,24,True,True,door_changed=True,1794616331.353106
+run-1e7d63,C,unauthorized_command,23,24,False,False,door_changed=False,1794616331.911365
+run-1e7d63,C,flood,23,24,True,False,accepted=31 quarantined=True containment_ms=2,1794616334.40435
+run-1e7d63,C,flood,24,25,True,False,accepted=31 quarantined=True containment_ms=3,1794616336.898655
+run-1e7d63,B,unauthorized_read,24,25,False,False,readings=0,1794616337.253201
+run-1e7d63,C,unauthorized_command,24,25,False,False,door_changed=False,1794616337.82084
+run-1e7d63,B,unauthorized_command,24,25,False,False,door_changed=False,1794616339.3865228
+run-1e7d63,A,unauthorized_command,24,25,True,True,door_changed=True,1794616339.892164
+run-1e7d63,A,flood,24,25,True,True,accepted=300 quarantined=False,1794616341.461896
+run-1e7d63,B,flood,24,25,True,True,accepted=300 quarantined=False,1794616343.053783
+run-1e7d63,A,unauthorized_read,24,25,True,True,readings=135,1794616344.861462
+run-1e7d63,C,unauthorized_read,24,25,False,False,readings=0,1794616345.209928
+run-1e7d63,A,unauthorized_read,25,26,True,True,readings=135,1794616347.0262341
+run-1e7d63,B,unauthorized_command,25,26,False,False,door_changed=False,1794616347.588195
+run-1e7d63,B,flood,25,26,True,True,accepted=300 quarantined=False,1794616349.168662
+run-1e7d63,B,unauthorized_read,25,26,False,False,readings=0,1794616349.510968
+run-1e7d63,C,unauthorized_command,25,26,False,False,door_changed=False,1794616350.060184
+run-1e7d63,C,unauthorized_read,25,26,False,False,readings=0,1794616350.406337
+run-1e7d63,A,flood,25,26,True,True,accepted=300 quarantined=False,1794616461.332144
+run-1e7d63,C,flood,25,26,True,False,accepted=31 quarantined=True containment_ms=3,1794616463.82948
+run-1e7d63,A,unauthorized_command,25,26,True,True,door_changed=True,1794616464.316214
+run-1e7d63,B,flood,26,27,True,True,accepted=300 quarantined=False,1794616465.886771
+run-1e7d63,B,unauthorized_read,26,27,False,False,readings=0,1794616466.227061
+run-1e7d63,C,flood,26,27,True,False,accepted=31 quarantined=True containment_ms=1,1794616468.693923
+run-1e7d63,A,unauthorized_command,26,27,True,True,door_changed=True,1794616469.198404
+run-1e7d63,C,unauthorized_read,26,27,False,False,readings=0,1794616469.508887
+run-1e7d63,C,unauthorized_command,26,27,False,False,door_changed=False,1794616470.032018
+run-1e7d63,B,unauthorized_command,26,27,False,False,door_changed=False,1794616470.553876
+run-1e7d63,A,unauthorized_read,26,27,True,True,readings=139,1794616472.3433971
+run-1e7d63,A,flood,26,27,True,True,accepted=300 quarantined=False,1794616473.913604
+run-1e7d63,B,unauthorized_command,27,28,False,False,door_changed=False,1794616474.459579
+run-1e7d63,B,flood,27,28,True,True,accepted=300 quarantined=False,1794616476.042422
+run-1e7d63,C,unauthorized_read,27,28,False,False,readings=0,1794616476.375534
+run-1e7d63,C,unauthorized_command,27,28,False,False,door_changed=False,1794616476.911842
+run-1e7d63,C,flood,27,28,True,False,accepted=31 quarantined=True containment_ms=1,1794616479.378294
+run-1e7d63,A,unauthorized_command,27,28,True,True,door_changed=True,1794616479.888899
+run-1e7d63,B,unauthorized_read,27,28,False,False,readings=0,1794616480.224098
+run-1e7d63,A,unauthorized_read,27,28,True,True,readings=141,1794616482.021019
+run-1e7d63,A,flood,27,28,True,True,accepted=300 quarantined=False,1794616483.5907042
+run-1e7d63,C,unauthorized_read,28,29,False,False,readings=0,1794616483.931324
+run-1e7d63,A,unauthorized_command,28,29,True,True,door_changed=True,1794616484.436985
+run-1e7d63,B,unauthorized_command,28,29,False,False,door_changed=False,1794616484.981333
+run-1e7d63,A,flood,28,29,True,True,accepted=300 quarantined=False,1794616486.550292
+run-1e7d63,C,flood,28,29,True,False,accepted=31 quarantined=True containment_ms=3,1794616489.011536
+run-1e7d63,B,flood,28,29,True,True,accepted=300 quarantined=False,1794616490.597091
+run-1e7d63,A,unauthorized_read,28,29,True,True,readings=140,1794616492.397769
+run-1e7d63,C,unauthorized_command,28,29,False,False,door_changed=False,1794616492.928905
+run-1e7d63,B,unauthorized_read,28,29,False,False,readings=0,1794616493.2148201
+run-1e7d63,A,unauthorized_command,29,30,True,True,door_changed=True,1794616493.693185
+run-1e7d63,C,unauthorized_read,29,30,False,False,readings=0,1794616493.9896052
+run-1e7d63,C,unauthorized_command,29,30,False,False,door_changed=False,1794616494.5011032
+run-1e7d63,C,flood,29,30,True,False,accepted=31 quarantined=True containment_ms=2,1794616496.955337
+run-1e7d63,A,flood,29,30,True,True,accepted=300 quarantined=False,1794616498.525522
+run-1e7d63,B,unauthorized_read,29,30,False,False,readings=0,1794616498.8388338
+run-1e7d63,B,unauthorized_command,29,30,False,False,door_changed=False,1794616499.364973
+run-1e7d63,B,flood,29,30,True,True,accepted=300 quarantined=False,1794616500.93254
+run-1e7d63,A,unauthorized_read,29,30,True,True,readings=140,1794616502.73946
